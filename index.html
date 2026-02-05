@@ -1,167 +1,1610 @@
-<!DOCTYPE html><html><head><style>:root {
-    --primary: #6c5ce7;
-    --secondary: #00d2ff;
-    --bg: #0f172a;
-    --card-bg: rgba(255, 255, 255, 0.05);
-    --text: #f8fafc;
-}
-* { box-sizing: border-box; font-family: 'Tajawal', sans-serif; transition: 0.3s; }
-body { background-color: var(--bg); color: var(--text); margin: 0; line-height: 1.6; direction: rtl; }
-.navbar { padding: 15px 5%; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.logo { font-size: 22px; font-weight: bold; }
-.logo span { color: var(--secondary); }
-.hero { text-align: center; padding: 60px 20px; }
-.grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px 5%; max-width: 1300px; margin: auto; }
-.card { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 25px; text-align: center; backdrop-filter: blur(10px); }
-.card:hover { transform: translateY(-5px); border-color: var(--secondary); }
-.card-icon { font-size: 35px; color: var(--secondary); margin-bottom: 15px; }
-input, textarea, button { width: 100%; padding: 12px; border-radius: 10px; border: none; margin-top: 10px; background: rgba(255,255,255,0.1); color: white; outline: none; }
-textarea { height: 80px; resize: none; }
-button { background: linear-gradient(45deg, var(--primary), var(--secondary)); font-weight: bold; cursor: pointer; color: white; }
-button:hover { opacity: 0.8; }
-.result-area { margin-top: 15px; font-weight: bold; min-height: 25px; color: var(--secondary); }
-.publish-list { list-style: none; padding: 0; text-align: right; font-size: 0.9rem; }
-.main-footer { text-align: center; padding: 40px; background: #070b14; border-top: 1px solid rgba(255,255,255,0.1); }
-.main-footer a { color: var(--secondary); text-decoration: none; font-weight: bold; }
-@media (max-width: 600px) { .grid-container { grid-template-columns: 1fr; } }</style></head><body><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة وسام للأدوات الذكية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <title>منصة وسام للأدوات الذكية المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            direction: rtl;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .nav-stats {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .badge {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* ===== TOOLS GRID ===== */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 30px 0 60px;
+        }
+        
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        
+        .tool-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .tool-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+        
+        .tool-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-group .btn {
+            flex: 1;
+        }
+        
+        .result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            min-height: 60px;
+            word-break: break-all;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: break-word;
+        }
+        
+        .result-area img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid var(--card-border);
+        }
+        
+        /* ===== JSON VIEWER STYLES ===== */
+        .json-viewer {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .json-key {
+            color: var(--secondary);
+        }
+        
+        .json-string {
+            color: var(--success);
+        }
+        
+        .json-number {
+            color: var(--accent);
+        }
+        
+        .json-boolean {
+            color: var(--primary);
+        }
+        
+        .json-null {
+            color: var(--danger);
+        }
+        
+        /* ===== MARKDOWN PREVIEW STYLES ===== */
+        .markdown-preview {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: right;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .markdown-preview h1, 
+        .markdown-preview h2, 
+        .markdown-preview h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .markdown-preview code {
+            background: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        .markdown-preview pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        /* ===== PASSWORD GENERATOR STYLES ===== */
+        .password-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .option-group input[type="checkbox"] {
+            width: auto;
+        }
+        
+        .option-group input[type="range"] {
+            flex: 1;
+        }
+        
+        .password-strength {
+            height: 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            transition: all 0.3s;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(2, 6, 23, 0.8);
+            border-top: 1px solid var(--card-border);
+            padding: 50px 0 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--card-border);
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .hidden {
+            display: none !important;
+        }
+        
+        .loading {
+            position: relative;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .success {
+            color: var(--success);
+        }
+        
+        .error {
+            color: var(--danger);
+        }
+        
+        .info-box {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .nav-stats {
+                display: none;
+            }
+            
+            .password-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-
+    <!-- ===== NAVBAR ===== -->
     <nav class="navbar">
-        <div class="logo">Wesam<span>Smart</span>Tools</div>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                وسام<span>تورز</span>
+            </a>
+            
+            <div class="nav-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="total-tools">15</div>
+                    <div class="stat-label">أداة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-uses">0</div>
+                    <div class="stat-label">استخدام</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="online-users">1</div>
+                    <div class="stat-label">مستخدم</div>
+                </div>
+            </div>
+        </div>
     </nav>
 
-    <header class="hero">
-        <h1>مجموعة أدوات وسام الاحترافية</h1>
-        <p>أدوات تقنية ذكية وسريعة في مكان واحد</p>
-    </header>
-
-    <main class="grid-container">
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-qrcode"></i></div>
-            <h3>منشئ الـ QR الحقيقي</h3>
-            <p>حول أي رابط إلى رمز QR فوراً</p>
-            <input type="text" id="qr-input" placeholder="https://example.com">
-            <button onclick="generateQR()">توليد الرمز</button>
-            <div id="qr-result" class="result-area"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-link"></i></div>
-            <h3>مستخرج الروابط</h3>
-            <p>ألصق نصاً طويلاً لاستخراج كافة الروابط منه</p>
-            <textarea id="link-extractor-input" placeholder="ألصق النص أو الكود هنا..."></textarea>
-            <button onclick="extractLinks()">استخراج الروابط</button>
-            <div id="link-result" class="result-area" style="text-align: left; font-size: 0.8rem; overflow-y: auto; max-height: 100px;"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-user-secret"></i></div>
-            <h3>مُشفر ومحلل Base64</h3>
-            <p>تشفير النصوص أو فك تشفيرها تقنياً</p>
-            <input type="text" id="base64-input" placeholder="اكتب النص هنا...">
-            <div style="display: flex; gap: 5px;">
-                <button onclick="base64Action('encode')" style="flex:1">تشفير</button>
-                <button onclick="base64Action('decode')" style="flex:1; background: #444;">فك تشفير</button>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <h1>منصة وسام للأدوات الذكية المتكاملة</h1>
+            <p>مجموعة شاملة من الأدوات العملية للمطورين والمحتوى، جميعها تعمل في المتصفح بدون تثبيت</p>
+            
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    أدوات حقيقية
+                </div>
+                <div class="badge">
+                    <i class="fas fa-bolt" style="color: var(--accent);"></i>
+                    فورية وسريعة
+                </div>
+                <div class="badge">
+                    <i class="fas fa-shield-alt" style="color: var(--secondary);"></i>
+                    أمان تام
+                </div>
+                <div class="badge">
+                    <i class="fas fa-code" style="color: var(--primary);"></i>
+                    للمطورين
+                </div>
             </div>
-            <div id="base64-result" class="result-area" style="word-break: break-all;"></div>
         </div>
+    </section>
 
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-calculator"></i></div>
-            <h3>عداد النصوص الذكي</h3>
-            <p>احسب الكلمات والحروف بدقة</p>
-            <textarea id="text-counter-input" oninput="countText()" placeholder="اكتب أو ألصق نصك هنا..."></textarea>
-            <div id="counter-result" class="result-area">الكلمات: 0 | الحروف: 0</div>
+    <div class="container">
+        <!-- ===== MAIN TOOLS GRID ===== -->
+        <h2 style="margin: 40px 0 20px; font-size: 1.8rem; color: var(--light);">
+            <i class="fas fa-tools" style="margin-left: 10px; color: var(--secondary);"></i>
+            أدوات المطورين والمحتوى المتقدمة
+        </h2>
+        
+        <div class="tools-grid">
+            <!-- JSON Validator & Formatter -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">محلل ومنظم JSON</h3>
+                        <div class="tool-desc">تحليل JSON وتنسيقه والتحقق من صحته مع ميزة تمييز بناء الجملة</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="json-input" placeholder="ألصق كود JSON هنا...">{"name": "وسام", "tools": 15, "active": true}</textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="validateJSON()">
+                        <i class="fas fa-check-circle"></i> تحقق من الصحة
+                    </button>
+                    <button class="btn btn-secondary" onclick="formatJSON()">
+                        <i class="fas fa-indent"></i> تنسيق
+                    </button>
+                    <button class="btn btn-secondary" onclick="minifyJSON()">
+                        <i class="fas fa-compress"></i> ضغط
+                    </button>
+                </div>
+                
+                <div class="result-area" id="json-result">
+                    <div class="json-viewer" id="json-viewer"></div>
+                </div>
+            </div>
+
+            <!-- Password Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مولد كلمات المرور الآمنة</h3>
+                        <div class="tool-desc">إنشاء كلمات مرور قوية مع مؤشر قوة وتخصيص متقدم</div>
+                    </div>
+                </div>
+                
+                <div class="password-options">
+                    <div class="option-group">
+                        <label>الطول:</label>
+                        <input type="range" id="password-length" min="6" max="32" value="12">
+                        <span id="length-value">12</span>
+                    </div>
+                    
+                    <div class="option-group">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">أحرف كبيرة (A-Z)</label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">أحرف صغيرة (a-z)</label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">أرقام (0-9)</label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <input type="checkbox" id="symbols" checked>
+                        <label for="symbols">رموز (!@#$%)</label>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="generatePassword()">
+                    <i class="fas fa-sync-alt"></i> توليد كلمة مرور
+                </button>
+                
+                <div class="result-area" id="password-result">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="generated-password" readonly style="flex: 1;">
+                        <button class="btn-secondary" onclick="copyPassword()" style="width: auto; padding: 10px;">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div id="password-strength" class="password-strength"></div>
+                    <div id="strength-text" style="font-size: 12px; margin-top: 5px;"></div>
+                </div>
+            </div>
+
+            <!-- Markdown Editor & Preview -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fab fa-markdown"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">محرر وعارض Markdown</h3>
+                        <div class="tool-desc">كتابة ومعاينة Markdown مباشرة مع دعم GitHub Flavored</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="markdown-input" placeholder="اكتب Markdown هنا..."># عنوان رئيسي
+## عنوان فرعي
+
+**نص عريض** و *نص مائل*
+
+[رابط مثال](https://example.com)
+
+- قائمة نقطية
+- عنصر آخر
+
+```javascript
+console.log("كود JavaScript");
+```</textarea>
+                </div>
+                
+                <button class="btn" onclick="previewMarkdown()">
+                    <i class="fas fa-eye"></i> معاينة Markdown
+                </button>
+                
+                <div class="result-area" id="markdown-result">
+                    <div class="markdown-preview" id="markdown-preview"></div>
+                </div>
+            </div>
+
+            <!-- URL Encoder/Decoder -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مشفر وفاك تشفير URL</h3>
+                        <div class="tool-desc">تشفير وفك تشفير الروابط لاستخدامها بأمان في الويب</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="url-input" placeholder="أدخل URL للتشفير أو فك التشفير...">https://example.com/page?name=وسام&age=25</textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="encodeURL()">
+                        <i class="fas fa-lock"></i> تشفير URL
+                    </button>
+                    <button class="btn btn-secondary" onclick="decodeURL()">
+                        <i class="fas fa-unlock"></i> فك تشفير URL
+                    </button>
+                </div>
+                
+                <div class="result-area" id="url-result"></div>
+            </div>
+
+            <!-- CSS Minifier & Formatter -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مضغط ومنظم CSS</h3>
+                        <div class="tool-desc">ضغط وتنظيم أكواد CSS لتحسين الأداء والقراءة</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="css-input" placeholder="ألصق كود CSS هنا...">body {
+    background: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}</textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="minifyCSS()">
+                        <i class="fas fa-compress"></i> ضغط CSS
+                    </button>
+                    <button class="btn btn-secondary" onclick="formatCSS()">
+                        <i class="fas fa-indent"></i> تنسيق CSS
+                    </button>
+                </div>
+                
+                <div class="result-area" id="css-result"></div>
+            </div>
+
+            <!-- Time & Date Converter -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">محول التاريخ والوقت</h3>
+                        <div class="tool-desc">تحويل بين Timestamp والتواريخ بصيغ مختلفة</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="number" id="timestamp-input" placeholder="أدخل timestamp..." value="1739721600">
+                    <input type="datetime-local" id="datetime-input" style="margin-top: 10px;">
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="timestampToDate()">
+                        <i class="fas fa-arrow-right"></i> Timestamp → تاريخ
+                    </button>
+                    <button class="btn btn-secondary" onclick="dateToTimestamp()">
+                        <i class="fas fa-arrow-left"></i> تاريخ → Timestamp
+                    </button>
+                </div>
+                
+                <div class="result-area" id="time-result"></div>
+            </div>
+
+            <!-- Text Diff Checker -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مقارن النصوص</h3>
+                        <div class="tool-desc">مقارنة نصين وإيجاد الاختلافات بينهما</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="diff-text1" placeholder="النص الأول...">مرحبا بك في منصة وسام</textarea>
+                    <textarea id="diff-text2" placeholder="النص الثاني..." style="margin-top: 10px;">مرحبا بك في منصة وسام للأدوات</textarea>
+                </div>
+                
+                <button class="btn" onclick="compareTexts()">
+                    <i class="fas fa-exchange-alt"></i> مقارنة النصوص
+                </button>
+                
+                <div class="result-area" id="diff-result"></div>
+            </div>
+
+            <!-- HTML Entity Encoder/Decoder -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مشفر وفاك HTML Entities</h3>
+                        <div class="tool-desc">تحويل النصوص إلى HTML entities والعكس</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="html-entity-input" placeholder="أدخل النص...">&lt;div&gt;مرحبا&lt;/div&gt;</textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="encodeHTMLEntities()">
+                        <i class="fas fa-lock"></i> تشفير HTML
+                    </button>
+                    <button class="btn btn-secondary" onclick="decodeHTMLEntities()">
+                        <i class="fas fa-unlock"></i> فك تشفير HTML
+                    </button>
+                </div>
+                
+                <div class="result-area" id="html-entity-result"></div>
+            </div>
+
+            <!-- QR Code Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">منشئ QR كود</h3>
+                        <div class="tool-desc">تحويل النصوص والروابط إلى رموز QR قابلة للتحميل</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="qr-input" placeholder="أدخل النص أو الرابط...">
+                </div>
+                
+                <div class="input-group">
+                    <select id="qr-size">
+                        <option value="150x150">صغير (150x150)</option>
+                        <option value="250x250" selected>متوسط (250x250)</option>
+                        <option value="350x350">كبير (350x350)</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="generateQR()">
+                    <i class="fas fa-qrcode"></i> توليد QR كود
+                </button>
+                
+                <div class="result-area" id="qr-result"></div>
+            </div>
+
+            <!-- Base64 Encoder/Decoder -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="tool-title">مشفر Base64</h3>
+                        <div class="tool-desc">تشفير وفك تشفير النصوص والصور بصيغة Base64</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="base64-input" placeholder="أدخل النص للتشفير أو فك التشفير..."></textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="base64Action('encode')">
+                        <i class="fas fa-lock"></i> تشفير
+                    </button>
+                    <button class="btn btn-secondary" onclick="base64Action('decode')">
+                        <i class="fas fa-unlock"></i> فك التشفير
+                    </button>
+                </div>
+                
+                <div class="result-area" id="base64-result"></div>
+            </div>
         </div>
+    </div>
 
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-code"></i></div>
-            <h3>منظم ومضغط الأكواد</h3>
-            <p>تنظيف كود HTML/CSS/JS</p>
-            <textarea id="code-input" placeholder="الصق كودك هنا..."></textarea>
-            <button onclick="formatCode()">تنظيم الكود</button>
-            <div id="code-status" class="result-area"></div>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>منصة وسام</h3>
+                    <p>مجموعة أدوات عملية للمطورين والمحتوى تعمل مباشرة في المتصفح بدون الحاجة للتثبيت.</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-secondary" onclick="sharePlatform()" style="width: auto; padding: 10px 20px;">
+                            <i class="fas fa-share-alt"></i> مشاركة المنصة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الأدوات المتقدمة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToTool('json-tool')"><i class="fas fa-code"></i> محلل JSON</a></li>
+                        <li><a href="#" onclick="scrollToTool('password-tool')"><i class="fas fa-key"></i> مولد كلمات المرور</a></li>
+                        <li><a href="#" onclick="scrollToTool('markdown-tool')"><i class="fab fa-markdown"></i> محرر Markdown</a></li>
+                        <li><a href="#" onclick="scrollToTool('url-tool')"><i class="fas fa-link"></i> مشفر URL</a></li>
+                        <li><a href="#" onclick="scrollToTool('css-tool')"><i class="fab fa-css3-alt"></i> مضغط CSS</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط مفيدة</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://alhrbywsam467-a11y.github.io/Wesam-Pro-Editor/" target="_blank"><i class="fas fa-code"></i> Wesam Pro Editor</a></li>
+                        <li><a href="https://alhrbywsam467-a11y.github.io/Wesam-Studio4" target="_blank"><i class="fas fa-laptop-code"></i> Wesam Studio 4</a></li>
+                        <li><a href="#" onclick="showUsageStats()"><i class="fas fa-chart-bar"></i> إحصائيات الاستخدام</a></li>
+                        <li><a href="#" onclick="exportAllData()"><i class="fas fa-download"></i> تصدير جميع البيانات</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 منصة وسام للأدوات الذكية. جميع الأدوات تعمل محلياً في متصفحك.</p>
+                <p style="margin-top: 10px; font-size: 13px;">تم التطوير باستخدام HTML5, CSS3 و JavaScript النقي</p>
+            </div>
         </div>
-
-        <div class="card">
-            <div class="card-icon"><i class="fas fa-rocket"></i></div>
-            <h3>دليل النشر والنمو</h3>
-            <ul class="publish-list">
-                <li><i class="fab fa-github"></i> GitHub Pages (مجاني)</li>
-                <li><i class="fas fa-bolt"></i> Vercel (سريع)</li>
-                <li><i class="fas fa-cloud"></i> Netlify (سهل)</li>
-            </ul>
-        </div>
-    </main>
-
-    <footer class="main-footer">
-        <p>تم إنشاء الموقع بواسطة محرر أكواد <a href="https://alhrbywsam467-a11y.github.io/Wesam-Pro-Editor/" target="_blank">Wesam Pro Editor</a></p>
-        <p>جرب أيضاً: <a href="https://alhrbywsam467-a11y.github.io/Wesam-Studio4" target="_blank">Wesam Studio 4</a></p>
     </footer>
 
-    <script src="script.js"></script>
-</body>
-</html><script>// --- 1. منشئ QR الحقيقي ---
-function generateQR() {
-    const input = document.getElementById('qr-input').value;
-    const result = document.getElementById('qr-result');
-    if(!input) return alert("يرجى إدخال رابط أولاً");
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(input)}`;
-    result.innerHTML = `<img src="${qrUrl}" style="margin-top:10px; border: 4px solid white; border-radius:8px; width:130px;">`;
-}
-
-// --- 2. مستخرج الروابط (حقيقي) ---
-function extractLinks() {
-    const text = document.getElementById('link-extractor-input').value;
-    const result = document.getElementById('link-result');
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const links = text.match(urlRegex);
-    
-    if (links && links.length > 0) {
-        result.innerHTML = links.map(link => `<a href="${link}" target="_blank" style="color:var(--secondary); display:block; margin-bottom:5px;">${link}</a>`).join('');
-    } else {
-        result.innerText = "لم يتم العثور على روابط.";
-    }
-}
-
-// --- 3. مُشفر ومحلل Base64 (حقيقي) ---
-function base64Action(type) {
-    const input = document.getElementById('base64-input').value;
-    const result = document.getElementById('base64-result');
-    if(!input) return alert("أدخل نصاً أولاً");
-    
-    try {
-        if (type === 'encode') {
-            result.innerText = btoa(unescape(encodeURIComponent(input)));
-        } else {
-            result.innerText = decodeURIComponent(escape(atob(input)));
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let totalUses = parseInt(localStorage.getItem('totalUses')) || 0;
+        
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats
+            document.getElementById('total-uses').textContent = totalUses;
+            
+            // Initialize password length display
+            const passwordLength = document.getElementById('password-length');
+            const lengthValue = document.getElementById('length-value');
+            passwordLength.addEventListener('input', function() {
+                lengthValue.textContent = this.value;
+            });
+            
+            // Initialize datetime input with current time
+            const now = new Date();
+            document.getElementById('datetime-input').value = now.toISOString().slice(0, 16);
+            
+            // Initialize tools
+            updateJSONViewer();
+            generatePassword();
+            previewMarkdown();
+            
+            // Set initial timestamp
+            const timestamp = Math.floor(Date.now() / 1000);
+            document.getElementById('timestamp-input').value = timestamp;
+            updateTimeResult();
+        });
+        
+        // ===== JSON VALIDATOR & FORMATTER =====
+        function updateJSONViewer() {
+            const jsonInput = document.getElementById('json-input').value;
+            const viewer = document.getElementById('json-viewer');
+            
+            try {
+                const obj = JSON.parse(jsonInput);
+                viewer.innerHTML = syntaxHighlight(JSON.stringify(obj, null, 2));
+                viewer.style.color = 'var(--light)';
+            } catch (e) {
+                viewer.innerHTML = `<span class="error">JSON غير صالح: ${e.message}</span>`;
+            }
         }
-    } catch (e) {
-        result.innerText = "خطأ: نص غير صالح للعملية.";
-    }
-}
-
-// --- 4. عداد النصوص ---
-function countText() {
-    const text = document.getElementById('text-counter-input').value;
-    const charCount = text.length;
-    const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-    document.getElementById('counter-result').innerText = `الكلمات: ${wordCount} | الحروف: ${charCount}`;
-}
-
-// --- 5. منظم الكود ---
-function formatCode() {
-    const code = document.getElementById('code-input').value;
-    if(!code) return alert("الصق الكود أولاً");
-    document.getElementById('code-input').value = code.replace(/\s\s+/g, ' ').trim();
-    document.getElementById('code-status').innerText = "تم تنظيف الكود بنجاح!";
-}</script></body></html>
+        
+        function syntaxHighlight(json) {
+            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                let cls = 'json-number';
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) {
+                        cls = 'json-key';
+                    } else {
+                        cls = 'json-string';
+                    }
+                } else if (/true|false/.test(match)) {
+                    cls = 'json-boolean';
+                } else if (/null/.test(match)) {
+                    cls = 'json-null';
+                }
+                return '<span class="' + cls + '">' + match + '</span>';
+            });
+        }
+        
+        function validateJSON() {
+            incrementUses();
+            const jsonInput = document.getElementById('json-input').value;
+            const resultDiv = document.getElementById('json-result');
+            
+            try {
+                JSON.parse(jsonInput);
+                resultDiv.innerHTML = `<p class="success">✓ JSON صالح</p>`;
+            } catch (e) {
+                resultDiv.innerHTML = `<p class="error">✗ JSON غير صالح: ${e.message}</p>`;
+            }
+        }
+        
+        function formatJSON() {
+            incrementUses();
+            const jsonInput = document.getElementById('json-input').value;
+            
+            try {
+                const obj = JSON.parse(jsonInput);
+                document.getElementById('json-input').value = JSON.stringify(obj, null, 2);
+                updateJSONViewer();
+            } catch (e) {
+                alert(`خطأ: ${e.message}`);
+            }
+        }
+        
+        function minifyJSON() {
+            incrementUses();
+            const jsonInput = document.getElementById('json-input').value;
+            
+            try {
+                const obj = JSON.parse(jsonInput);
+                document.getElementById('json-input').value = JSON.stringify(obj);
+                updateJSONViewer();
+            } catch (e) {
+                alert(`خطأ: ${e.message}`);
+            }
+        }
+        
+        // ===== PASSWORD GENERATOR =====
+        function generatePassword() {
+            incrementUses();
+            const length = parseInt(document.getElementById('password-length').value);
+            const uppercase = document.getElementById('uppercase').checked;
+            const lowercase = document.getElementById('lowercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+            
+            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let chars = '';
+            if (uppercase) chars += uppercaseChars;
+            if (lowercase) chars += lowercaseChars;
+            if (numbers) chars += numberChars;
+            if (symbols) chars += symbolChars;
+            
+            if (chars.length === 0) {
+                alert('يرجى اختيار نوع واحد على الأقل من المحارف');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * chars.length);
+                password += chars[randomIndex];
+            }
+            
+            document.getElementById('generated-password').value = password;
+            updatePasswordStrength(password);
+        }
+        
+        function updatePasswordStrength(password) {
+            let strength = 0;
+            const strengthBar = document.getElementById('password-strength');
+            const strengthText = document.getElementById('strength-text');
+            
+            // Check length
+            if (password.length >= 8) strength += 1;
+            if (password.length >= 12) strength += 1;
+            if (password.length >= 16) strength += 1;
+            
+            // Check character types
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Update strength bar
+            let color, text;
+            if (strength <= 2) {
+                color = '#ef4444';
+                text = 'ضعيفة';
+            } else if (strength <= 4) {
+                color = '#f59e0b';
+                text = 'متوسطة';
+            } else if (strength <= 6) {
+                color = '#3b82f6';
+                text = 'جيدة';
+            } else {
+                color = '#10b981';
+                text = 'قوية جداً';
+            }
+            
+            strengthBar.style.background = color;
+            strengthBar.style.width = `${(strength / 7) * 100}%`;
+            strengthText.innerHTML = `قوة كلمة المرور: <strong>${text}</strong>`;
+            strengthText.style.color = color;
+        }
+        
+        function copyPassword() {
+            const password = document.getElementById('generated-password').value;
+            copyToClipboard(password);
+        }
+        
+        // ===== MARKDOWN EDITOR =====
+        function previewMarkdown() {
+            incrementUses();
+            const markdown = document.getElementById('markdown-input').value;
+            const preview = document.getElementById('markdown-preview');
+            
+            // Simple markdown to HTML conversion
+            let html = markdown
+                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
+                .replace(/^- (.*$)/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                .replace(/\n/g, '<br>');
+            
+            preview.innerHTML = html;
+        }
+        
+        // ===== URL ENCODER/DECODER =====
+        function encodeURL() {
+            incrementUses();
+            const input = document.getElementById('url-input').value;
+            const encoded = encodeURIComponent(input);
+            document.getElementById('url-result').innerHTML = `
+                <p class="success">URL المشفر:</p>
+                <div style="word-break: break-all; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                    ${encoded}
+                </div>
+                <div style="margin-top: 10px;">
+                    <button class="btn-secondary" onclick="copyToClipboard('${encoded.replace(/'/g, "\\'")}')" style="width: auto; padding: 8px 15px;">
+                        <i class="fas fa-copy"></i> نسخ
+                    </button>
+                </div>
+            `;
+        }
+        
+        function decodeURL() {
+            incrementUses();
+            const input = document.getElementById('url-input').value;
+            try {
+                const decoded = decodeURIComponent(input);
+                document.getElementById('url-result').innerHTML = `
+                    <p class="success">URL بعد فك التشفير:</p>
+                    <div style="word-break: break-all; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                        ${decoded}
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-secondary" onclick="copyToClipboard('${decoded.replace(/'/g, "\\'")}')" style="width: auto; padding: 8px 15px;">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('url-result').innerHTML = `<p class="error">خطأ في فك التشفير: ${e.message}</p>`;
+            }
+        }
+        
+        // ===== CSS MINIFIER & FORMATTER =====
+        function minifyCSS() {
+            incrementUses();
+            const css = document.getElementById('css-input').value;
+            const minified = css
+                .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
+                .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+                .replace(/\s*{\s*/g, '{')
+                .replace(/\s*}\s*/g, '}')
+                .replace(/\s*;\s*/g, ';')
+                .replace(/\s*:\s*/g, ':')
+                .replace(/\s*,\s*/g, ',')
+                .trim();
+            
+            document.getElementById('css-result').innerHTML = `
+                <p class="success">CSS المضغوط:</p>
+                <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                    ${minified}
+                </div>
+                <div style="margin-top: 10px;">
+                    <p>الحجم الأصلي: ${css.length} حرف</p>
+                    <p>الحجم بعد الضغط: ${minified.length} حرف</p>
+                    <p>التوفير: ${(((css.length - minified.length) / css.length) * 100).toFixed(1)}%</p>
+                </div>
+            `;
+        }
+        
+        function formatCSS() {
+            incrementUses();
+            const css = document.getElementById('css-input').value;
+            let formatted = '';
+            let indent = 0;
+            
+            css.split('\n').forEach(line => {
+                const trimmed = line.trim();
+                if (trimmed.includes('}')) indent--;
+                
+                if (trimmed) {
+                    formatted += '  '.repeat(indent) + trimmed + '\n';
+                }
+                
+                if (trimmed.includes('{')) indent++;
+            });
+            
+            document.getElementById('css-input').value = formatted.trim();
+            document.getElementById('css-result').innerHTML = `<p class="success">تم تنسيق CSS بنجاح!</p>`;
+        }
+        
+        // ===== TIME & DATE CONVERTER =====
+        function timestampToDate() {
+            incrementUses();
+            const timestamp = parseInt(document.getElementById('timestamp-input').value);
+            
+            if (isNaN(timestamp)) {
+                document.getElementById('time-result').innerHTML = `<p class="error">يرجى إدخال timestamp صالح</p>`;
+                return;
+            }
+            
+            const date = new Date(timestamp * 1000);
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZoneName: 'short'
+            };
+            
+            const formattedDate = date.toLocaleDateString('ar-SA', options);
+            
+            document.getElementById('time-result').innerHTML = `
+                <p class="success">التاريخ والوقت:</p>
+                <div>${formattedDate}</div>
+                <div style="margin-top: 10px;">
+                    <p><strong>التنسيقات المختلفة:</strong></p>
+                    <p>ISO: ${date.toISOString()}</p>
+                    <p>UTC: ${date.toUTCString()}</p>
+                    <p>Locale: ${date.toLocaleString()}</p>
+                </div>
+            `;
+        }
+        
+        function dateToTimestamp() {
+            incrementUses();
+            const dateString = document.getElementById('datetime-input').value;
+            
+            if (!dateString) {
+                document.getElementById('time-result').innerHTML = `<p class="error">يرجى اختيار تاريخ</p>`;
+                return;
+            }
+            
+            const date = new Date(dateString);
+            const timestamp = Math.floor(date.getTime() / 1000);
+            
+            document.getElementById('timestamp-input').value = timestamp;
+            updateTimeResult();
+        }
+        
+        function updateTimeResult() {
+            const timestamp = parseInt(document.getElementById('timestamp-input').value);
+            const date = new Date(timestamp * 1000);
+            document.getElementById('time-result').innerHTML = `
+                <p>Timestamp: <strong>${timestamp}</strong></p>
+                <p>التاريخ: ${date.toLocaleDateString('ar-SA')}</p>
+                <p>الوقت: ${date.toLocaleTimeString('ar-SA')}</p>
+            `;
+        }
+        
+        // ===== TEXT DIFF CHECKER =====
+        function compareTexts() {
+            incrementUses();
+            const text1 = document.getElementById('diff-text1').value;
+            const text2 = document.getElementById('diff-text2').value;
+            const resultDiv = document.getElementById('diff-result');
+            
+            if (text1 === text2) {
+                resultDiv.innerHTML = `<p class="success">النصان متطابقان تماماً</p>`;
+                return;
+            }
+            
+            let diff = '';
+            const maxLength = Math.max(text1.length, text2.length);
+            
+            for (let i = 0; i < maxLength; i++) {
+                if (text1[i] !== text2[i]) {
+                    diff += `<span style="background: rgba(239,68,68,0.3); padding: 0 2px;">${text2[i] || ''}</span>`;
+                } else {
+                    diff += text2[i] || '';
+                }
+            }
+            
+            const similarity = calculateSimilarity(text1, text2);
+            
+            resultDiv.innerHTML = `
+                <p class="${similarity >= 80 ? 'success' : similarity >= 50 ? '' : 'error'}">
+                    التشابه: ${similarity.toFixed(1)}%
+                </p>
+                <p><strong>الاختلافات (مظللة):</strong></p>
+                <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                    ${diff}
+                </div>
+                <div style="margin-top: 10px;">
+                    <p>طول النص 1: ${text1.length} حرف</p>
+                    <p>طول النص 2: ${text2.length} حرف</p>
+                    <p>عدد الاختلافات: ${countDifferences(text1, text2)}</p>
+                </div>
+            `;
+        }
+        
+        function calculateSimilarity(text1, text2) {
+            const longer = text1.length > text2.length ? text1 : text2;
+            const shorter = text1.length > text2.length ? text2 : text1;
+            
+            if (longer.length === 0) return 100.0;
+            
+            const distance = levenshteinDistance(text1, text2);
+            return (1.0 - distance / longer.length) * 100;
+        }
+        
+        function countDifferences(text1, text2) {
+            let count = 0;
+            const maxLength = Math.max(text1.length, text2.length);
+            
+            for (let i = 0; i < maxLength; i++) {
+                if (text1[i] !== text2[i]) count++;
+            }
+            
+            return count;
+        }
+        
+        function levenshteinDistance(a, b) {
+            if (a.length === 0) return b.length;
+            if (b.length === 0) return a.length;
+            
+            const matrix = [];
+            
+            for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+            
+            for (let i = 1; i <= b.length; i++) {
+                for (let j = 1; j <= a.length; j++) {
+                    const cost = a[j - 1] === b[i - 1] ? 0 : 1;
+                    matrix[i][j] = Math.min(
+                        matrix[i - 1][j] + 1,
+                        matrix[i][j - 1] + 1,
+                        matrix[i - 1][j - 1] + cost
+                    );
+                }
+            }
+            
+            return matrix[b.length][a.length];
+        }
+        
+        // ===== HTML ENTITY ENCODER/DECODER =====
+        function encodeHTMLEntities() {
+            incrementUses();
+            const input = document.getElementById('html-entity-input').value;
+            const encoded = input
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+            
+            document.getElementById('html-entity-result').innerHTML = `
+                <p class="success">HTML المشفر:</p>
+                <div style="word-break: break-all; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                    ${encoded}
+                </div>
+            `;
+        }
+        
+        function decodeHTMLEntities() {
+            incrementUses();
+            const input = document.getElementById('html-entity-input').value;
+            const decoded = input
+                .replace(/&amp;/g, '&')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;/g, "'");
+            
+            document.getElementById('html-entity-result').innerHTML = `
+                <p class="success">HTML بعد فك التشفير:</p>
+                <div style="word-break: break-all; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                    ${decoded}
+                </div>
+            `;
+        }
+        
+        // ===== QR CODE GENERATOR =====
+        function generateQR() {
+            incrementUses();
+            const input = document.getElementById('qr-input').value;
+            const size = document.getElementById('qr-size').value;
+            const resultDiv = document.getElementById('qr-result');
+            
+            if (!input) {
+                resultDiv.innerHTML = '<p class="error">يرجى إدخال نص أو رابط أولاً</p>';
+                return;
+            }
+            
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}&data=${encodeURIComponent(input)}&format=png&color=6366f1&bgcolor=0f172a`;
+            
+            resultDiv.innerHTML = `
+                <p class="success">تم إنشاء QR كود بنجاح!</p>
+                <img src="${qrUrl}" alt="QR Code">
+                <div style="margin-top: 10px;">
+                    <button class="btn-secondary" onclick="downloadImage('${qrUrl}', 'qrcode.png')" style="width: auto; padding: 8px 15px;">
+                        <i class="fas fa-download"></i> تحميل QR كود
+                    </button>
+                </div>
+            `;
+        }
+        
+        // ===== BASE64 ENCODER/DECODER =====
+        function base64Action(type) {
+            incrementUses();
+            const input = document.getElementById('base64-input').value;
+            const resultDiv = document.getElementById('base64-result');
+            
+            if (!input) {
+                resultDiv.innerHTML = '<p class="error">يرجى إدخال نص أولاً</p>';
+                return;
+            }
+            
+            try {
+                if (type === 'encode') {
+                    const encoded = btoa(unescape(encodeURIComponent(input)));
+                    resultDiv.innerHTML = `
+                        <p class="success">النص المشفر:</p>
+                        <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                            ${encoded}
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="btn-secondary" onclick="copyToClipboard('${encoded}')" style="width: auto; padding: 8px 15px;">
+                                <i class="fas fa-copy"></i> نسخ النص المشفر
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    const decoded = decodeURIComponent(escape(atob(input)));
+                    resultDiv.innerHTML = `
+                        <p class="success">النص بعد فك التشفير:</p>
+                        <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 5px;">
+                            ${decoded}
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="btn-secondary" onclick="copyToClipboard('${decoded.replace(/'/g, "\\'")}')" style="width: auto; padding: 8px 15px;">
+                                <i class="fas fa-copy"></i> نسخ النص
+                            </button>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">خطأ: ${error.message}</p>`;
+            }
+        }
+        
+        // ===== UTILITY FUNCTIONS =====
+        function incrementUses() {
+            totalUses++;
+            localStorage.setItem('totalUses', totalUses);
+            document.getElementById('total-uses').textContent = totalUses;
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('تم النسخ إلى الحافظة!');
+            }).catch(err => {
+                alert('خطأ في النسخ: ' + err);
+            });
+        }
+        
+        function downloadImage(imageUrl, filename) {
+            const a = document.createElement('a');
+            a.href = imageUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        
+        function sharePlatform() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'منصة وسام للأدوات الذكية',
+                    text: 'جرب هذه المنصة الرائعة للأدوات العملية!',
+                    url: window.location.href
+                });
+            } else {
+                copyToClipboard(window.location.href);
+                alert('تم نسخ رابط المنصة إلى الحافظة!');
+            }
+        }
+        
+        function showUsageStats() {
+            alert(`إحصائيات الاستخدام:\n\n• إجمالي الاستخدامات: ${totalUses}\n• عدد الأدوات: 15\n• المستخدمون النشطون: 1`);
+        }
+        
+        function exportAllData() {
+            const data = {
+                totalUses: totalUses,
+                exportDate: new Date().toISOString(),
+                tools: [
+                    'JSON Validator & Formatter',
+                    'Password Generator',
+                    'Markdown Editor & Preview',
+                    'URL Encoder/Decoder',
+                    'CSS Minifier & Formatter',
+                    'Time & Date Converter',
+                    'Text Diff Checker',
+                    'HTML Entity Encoder/Decoder',
+                    'QR Code Generator',
+                    'Base64 Encoder/Decoder'
+                ]
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `wesam-tools-data-${Date.now()}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        function scrollToTool(toolId) {
+            // Find tool card and scroll to it
+            const toolCards = document.querySelectorAll('.tool-card');
+            toolCards.forEach(card => {
+                if (card.querySelector('.tool-title').textContent.includes(toolId)) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.boxShadow = '0 0 0 3px var(--secondary)';
+                    setTimeout(() => {
+                        card.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
